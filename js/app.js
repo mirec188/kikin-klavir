@@ -238,7 +238,7 @@
       if (isBlack(m) !== black) continue; const k = g.x[m], a = G.keys[m], on = a && a.until > now, next = G.waiting && [...st].some(n => n.midi === m), nm = PC[m % 12], h = black ? g.kh * .6 : g.kh - 6;
       cx.fillStyle = on ? (a.bad ? '#e2574c' : a.c) : black ? ink : '#fff'; rr(k.x + 1, g.y, k.w - 2, h, 9); cx.fill(); cx.lineWidth = 2; cx.strokeStyle = black ? ink : '#b9c7dc'; cx.stroke();
       if (next && !on) { cx.lineWidth = 6; cx.strokeStyle = color(nm); rr(k.x + 5, g.y + 4, k.w - 10, h - 9, 7); cx.stroke(); }
-      if (!black) { const r = Math.min(21, k.w * .36), cy = g.y + h - r - 9; cx.fillStyle = color(nm); cx.beginPath(); cx.arc(k.x + k.w / 2, cy, r, 0, 7); cx.fill(); cx.fillStyle = '#1c2b45'; cx.font = `800 ${r * 1.15}px ${F}`; cx.fillText(letter(nm), k.x + k.w / 2, cy + 1); if (m === 60 && g.kw > 40 && G.hi - G.lo > 12) { cx.fillStyle = ink; cx.font = `700 13px ${F}`; cx.fillText('stredné', k.x + k.w * .5, cy - r - 9); } }
+      if (!black) { const r = Math.min(21, k.w * .36), cy = g.y + h - r - 9; cx.fillStyle = color(nm); cx.beginPath(); cx.arc(k.x + k.w / 2, cy, r, 0, 7); cx.fill(); cx.fillStyle = '#1c2b45'; cx.font = `800 ${r * 1.15}px ${F}`; cx.fillText(letter(nm), k.x + k.w / 2, cy + 1); if (m === 60 && g.kw > 40 && G.hi - G.lo > 12) { cx.fillStyle = ink; cx.font = `700 13px ${F}`; cx.fillText('stred', k.x + k.w * .35, cy - r - 9); } }
       else if (next) { cx.fillStyle = '#fff'; cx.font = `800 ${k.w * .4}px ${F}`; const nn = [...st].find(n => n.midi === m); cx.fillText(letter(nn.name), k.x + k.w / 2, g.y + h - 20); }
     }
     cx.fillStyle = ink; cx.fillRect(g.x0, g.y - 4, g.w, 5);
