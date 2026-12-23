@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kikin klavír</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23233a5e'/><rect x='6' y='7' width='6' height='18' rx='2' fill='%23ff7b6b'/><rect x='13' y='11' width='6' height='14' rx='2' fill='%23ffd34e'/><rect x='20' y='15' width='6' height='10' rx='2' fill='%2363c9a7'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="top">
+    <h1>Kikin klavír</h1>
+    <button class="btn" id="openMic">Skúška mikrofónu</button>
+  </header>
+  <div id="songList"></div>
+</main>
+
+<main id="play" hidden>
+  <header class="bar">
+    <button class="btn" id="back">Pesničky</button>
+    <div class="title"><h2 id="songTitle"></h2><p id="songSub"></p></div>
+    <div class="score" id="score" aria-live="polite"></div>
+    <div class="mic" id="micBox" title="Čo počuje mikrofón"><span id="micNote">–</span><i><b id="micLevel"></b></i></div>
+  </header>
+  <nav class="parts" id="parts" aria-label="Časti pesničky"></nav>
+  <div class="strip" id="strip" aria-label="Tóny tejto časti"></div>
+  <div class="stage"><canvas id="cv"></canvas><div id="toast" class="toast" role="status" hidden></div>
+    <div id="result" class="result" hidden><div class="stars" id="resStars"></div><h3 id="resHead"></h3><p id="resText"></p>
+      <div class="row"><button class="btn" id="again">Ešte raz</button><button class="btn main" id="nextPart">Ďalšia časť</button></div></div>
+  </div>
+  <footer class="ctl">
+    <button class="btn main big" id="start">Hrať</button>
+    <button class="btn" id="listen">Vypočuť</button>
+    <div class="seg" role="group" aria-label="Spôsob hrania"><button id="mWait">Počká na mňa</button><button id="mFlow">V rytme</button></div>
+    <div class="speed" role="group" aria-label="Rýchlosť"><button class="btn sq" id="slower" aria-label="Pomalšie">−</button><output id="speed"></output><button class="btn sq" id="faster" aria-label="Rýchlejšie">+</button></div>
+    <label class="chk"><input type="checkbox" id="loop"> Dookola</label>
+    <label class="chk" id="autoL"><input type="checkbox" id="auto"> Po 3 hviezdičkách ďalej</label>
+  </footer>
+</main>
+
+<dialog id="micDlg">
+  <h2>Skúška mikrofónu</h2>
+  <p id="micMsg">Polož MacBook ku klavíru a stláčaj klávesy po jednom.</p>
+  <div class="bignote" id="bigNote">–</div>
+  <div class="meter"><b id="bigLevel"></b></div>
+  <label class="field">Citlivosť mikrofónu <input type="range" id="sens" min="1" max="10" step="1"></label>
+  <label class="chk"><input type="checkbox" id="strict"> Rozlišovať oktávy (nízke C nie je vysoké C)</label>
+  <label class="chk"><input type="checkbox" id="useH"> Písať H namiesto B</label>
+  <p class="tip">Na klavíri zvoľ obyčajný zvuk klavíra a vypni automatický sprievod.</p>
+  <button class="btn main" id="closeMic">Hotovo</button>
+</dialog>
+<script src="js/songs.js"></script>
+<script src="js/detector.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
